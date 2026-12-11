@@ -1,46 +1,66 @@
-# Rendered by org.vibevm.codkit/vibevm-package-generator 1.0.0 (vibevm-generate-package-codkit). Do not edit.
-# input SHA256SUMS sha256 = 0d4045aa041097a126e034aaca0f428e8f8a66e5603864278d392675f236fe01
-# input SIZES sha256 = 51dedfaa02798531b83ceb1a03f059d73f36f92d6e4c059b2642c5182d28a5a1
-# re-render: vibevm-generate-package-codkit --codkit 1.0.0 SHA256SUMS SIZES > vibe.toml
 [package]
 name = "codkit"
 group = "org.vibevm.codkit"
 kind = "app"
-version = "1.0.0"
+version = "1.2.0"
 epoch = 1
 format = "normal"
-authors = ["Oleg Chirukhin"]
+authors = ["Oleg Chirukhin <oleg@vibevm.org>"]
 license = "UPL-1.0"
-description = "Codkit 1.0.0, the patch-set manager for fork trees, as a portable Vibe application running on the Node.js of the machine"
-keywords = ["codkit", "patch-set", "fork", "upstream", "application"]
+description = "Codkit 1.2.0 — minimal-intervention fork and patch-set toolchain (offline bundle with all project types), downloadable from GitVerse or GitHub"
+keywords = ["codkit", "patchset", "fork", "cli", "application"]
 homepage = "https://github.com/vibevm/codkit"
 
 [compatibility]
-min_vibe_version = "1.0.12"
+min_vibe_version = "1.0.13"
 requires_kinds = []
 
 [application]
 id = "codkit"
-keywords = ["codkit", "patches", "fork"]
-
+portable = true
+keywords = ["codkit", "patchset", "development"]
 
 [[installer_options]]
 id = "linux-x64"
-name = "Codkit 1.0.0"
+name = "Codkit 1.2.0 (Linux x64 (glibc))"
 platform = "linux"
 platform_name = "Linux (glibc)"
 arch = "x86_64"
 arch_name = "Intel/AMD 64-bit"
+result = "owned"
+
+[[installer_options.configuration.parameters]]
+id = "source"
+name = "Download source"
+description = "Choose whether to download the verified Codkit offline bundle from GitVerse or GitHub"
+type = "choice"
+default = "gitverse"
+choices = [
+  { value = "gitverse", name = "GitVerse (gitverse.ru)" },
+  { value = "github", name = "GitHub (github.com)" },
+]
 
 [[installer_options.steps]]
-id = "codkit"
-title = "Download and unpack the Codkit 1.0.0 offline bundle"
+id = "fetch-gitverse"
+title = "Download and unpack Codkit 1.2.0 from GitVerse"
 kind = "archive"
 format = "tar_gz"
-source = "https://github.com/vibevm/codkit/releases/download/v1.0.0/codkit-1.0.0-linux-x64.tar.gz"
-sha256 = "9cb1bdd204bdc18ff6d91d325409b7e3bdb03f22f0995289c8e0cdbd286f8e6f"
-size = 15155070
-payload_root = "codkit-1.0.0-linux-x64"
+source = "https://gitverse.ru/vibevm/codkit/releases/download/v1.2.0/codkit-1.2.0-linux-x64.tar.gz"
+sha256 = "da91c1fa9f30c080828f7ece7d3dffe11aeae6ebfbb5bb451a926b9bbee0f762"
+size = 15667920
+payload_root = "codkit-1.2.0-linux-x64"
+when = [{ param_equals = { id = "source", value = "gitverse" } }]
+
+[[installer_options.steps]]
+id = "fetch-github"
+title = "Download and unpack Codkit 1.2.0 from GitHub"
+kind = "archive"
+format = "tar_gz"
+source = "https://github.com/vibevm/codkit/releases/download/v1.2.0/codkit-1.2.0-linux-x64.tar.gz"
+sha256 = "da91c1fa9f30c080828f7ece7d3dffe11aeae6ebfbb5bb451a926b9bbee0f762"
+size = 15667920
+payload_root = "codkit-1.2.0-linux-x64"
+when = [{ param_equals = { id = "source", value = "github" } }]
 
 [[installer_options.launchers]]
 id = "codkit"
@@ -55,24 +75,47 @@ default = true
 name = "codkit"
 launcher = "codkit"
 
-
 [[installer_options]]
 id = "linux-arm64"
-name = "Codkit 1.0.0"
+name = "Codkit 1.2.0 (Linux arm64 (glibc))"
 platform = "linux"
 platform_name = "Linux (glibc)"
 arch = "aarch64"
 arch_name = "ARM 64-bit"
+result = "owned"
+
+[[installer_options.configuration.parameters]]
+id = "source"
+name = "Download source"
+description = "Choose whether to download the verified Codkit offline bundle from GitVerse or GitHub"
+type = "choice"
+default = "gitverse"
+choices = [
+  { value = "gitverse", name = "GitVerse (gitverse.ru)" },
+  { value = "github", name = "GitHub (github.com)" },
+]
 
 [[installer_options.steps]]
-id = "codkit"
-title = "Download and unpack the Codkit 1.0.0 offline bundle"
+id = "fetch-gitverse"
+title = "Download and unpack Codkit 1.2.0 from GitVerse"
 kind = "archive"
 format = "tar_gz"
-source = "https://github.com/vibevm/codkit/releases/download/v1.0.0/codkit-1.0.0-linux-arm64.tar.gz"
-sha256 = "48b986ee139bac74abc3b167268d23b101e35ad2319731f870da45eb15531381"
-size = 14250597
-payload_root = "codkit-1.0.0-linux-arm64"
+source = "https://gitverse.ru/vibevm/codkit/releases/download/v1.2.0/codkit-1.2.0-linux-arm64.tar.gz"
+sha256 = "17ee85cfbc742826ac75713887d267b6611ea11876fd4c9163795a43b3c522f4"
+size = 14740521
+payload_root = "codkit-1.2.0-linux-arm64"
+when = [{ param_equals = { id = "source", value = "gitverse" } }]
+
+[[installer_options.steps]]
+id = "fetch-github"
+title = "Download and unpack Codkit 1.2.0 from GitHub"
+kind = "archive"
+format = "tar_gz"
+source = "https://github.com/vibevm/codkit/releases/download/v1.2.0/codkit-1.2.0-linux-arm64.tar.gz"
+sha256 = "17ee85cfbc742826ac75713887d267b6611ea11876fd4c9163795a43b3c522f4"
+size = 14740521
+payload_root = "codkit-1.2.0-linux-arm64"
+when = [{ param_equals = { id = "source", value = "github" } }]
 
 [[installer_options.launchers]]
 id = "codkit"
@@ -87,24 +130,47 @@ default = true
 name = "codkit"
 launcher = "codkit"
 
-
 [[installer_options]]
 id = "linux-musl-x64"
-name = "Codkit 1.0.0"
+name = "Codkit 1.2.0 (Linux x64 (musl / Alpine))"
 platform = "linux-musl"
 platform_name = "Linux (musl: Alpine and others)"
 arch = "x86_64"
 arch_name = "Intel/AMD 64-bit"
+result = "owned"
+
+[[installer_options.configuration.parameters]]
+id = "source"
+name = "Download source"
+description = "Choose whether to download the verified Codkit offline bundle from GitVerse or GitHub"
+type = "choice"
+default = "gitverse"
+choices = [
+  { value = "gitverse", name = "GitVerse (gitverse.ru)" },
+  { value = "github", name = "GitHub (github.com)" },
+]
 
 [[installer_options.steps]]
-id = "codkit"
-title = "Download and unpack the Codkit 1.0.0 offline bundle"
+id = "fetch-gitverse"
+title = "Download and unpack Codkit 1.2.0 from GitVerse"
 kind = "archive"
 format = "tar_gz"
-source = "https://github.com/vibevm/codkit/releases/download/v1.0.0/codkit-1.0.0-linux-x64-musl.tar.gz"
-sha256 = "922658c3be1df7b324056cc9e18733d4133bb46f3bdcb444eed214789b3388aa"
-size = 15154938
-payload_root = "codkit-1.0.0-linux-x64-musl"
+source = "https://gitverse.ru/vibevm/codkit/releases/download/v1.2.0/codkit-1.2.0-linux-x64-musl.tar.gz"
+sha256 = "611f4b1c05fc8e3ad4211f322b2c8ecde323999d35ef745fd7e97d643621f543"
+size = 15667108
+payload_root = "codkit-1.2.0-linux-x64-musl"
+when = [{ param_equals = { id = "source", value = "gitverse" } }]
+
+[[installer_options.steps]]
+id = "fetch-github"
+title = "Download and unpack Codkit 1.2.0 from GitHub"
+kind = "archive"
+format = "tar_gz"
+source = "https://github.com/vibevm/codkit/releases/download/v1.2.0/codkit-1.2.0-linux-x64-musl.tar.gz"
+sha256 = "611f4b1c05fc8e3ad4211f322b2c8ecde323999d35ef745fd7e97d643621f543"
+size = 15667108
+payload_root = "codkit-1.2.0-linux-x64-musl"
+when = [{ param_equals = { id = "source", value = "github" } }]
 
 [[installer_options.launchers]]
 id = "codkit"
@@ -119,24 +185,47 @@ default = true
 name = "codkit"
 launcher = "codkit"
 
-
 [[installer_options]]
-id = "macos-x64"
-name = "Codkit 1.0.0"
+id = "darwin-x64"
+name = "Codkit 1.2.0 (macOS Intel x64)"
 platform = "macos"
 platform_name = "macOS"
 arch = "x86_64"
 arch_name = "Intel 64-bit"
+result = "owned"
+
+[[installer_options.configuration.parameters]]
+id = "source"
+name = "Download source"
+description = "Choose whether to download the verified Codkit offline bundle from GitVerse or GitHub"
+type = "choice"
+default = "gitverse"
+choices = [
+  { value = "gitverse", name = "GitVerse (gitverse.ru)" },
+  { value = "github", name = "GitHub (github.com)" },
+]
 
 [[installer_options.steps]]
-id = "codkit"
-title = "Download and unpack the Codkit 1.0.0 offline bundle"
+id = "fetch-gitverse"
+title = "Download and unpack Codkit 1.2.0 from GitVerse"
 kind = "archive"
 format = "tar_gz"
-source = "https://github.com/vibevm/codkit/releases/download/v1.0.0/codkit-1.0.0-darwin-x64.tar.gz"
-sha256 = "9a6ee55d6c34b752720016c81ebd9a9e6eba94b7568b483c4a78e7e0a92d95b3"
-size = 15399496
-payload_root = "codkit-1.0.0-darwin-x64"
+source = "https://gitverse.ru/vibevm/codkit/releases/download/v1.2.0/codkit-1.2.0-darwin-x64.tar.gz"
+sha256 = "4b4854d08aca968fe91f9114fa58ab419e14b8fb89fd5e795e8910c1c270318a"
+size = 15883056
+payload_root = "codkit-1.2.0-darwin-x64"
+when = [{ param_equals = { id = "source", value = "gitverse" } }]
+
+[[installer_options.steps]]
+id = "fetch-github"
+title = "Download and unpack Codkit 1.2.0 from GitHub"
+kind = "archive"
+format = "tar_gz"
+source = "https://github.com/vibevm/codkit/releases/download/v1.2.0/codkit-1.2.0-darwin-x64.tar.gz"
+sha256 = "4b4854d08aca968fe91f9114fa58ab419e14b8fb89fd5e795e8910c1c270318a"
+size = 15883056
+payload_root = "codkit-1.2.0-darwin-x64"
+when = [{ param_equals = { id = "source", value = "github" } }]
 
 [[installer_options.launchers]]
 id = "codkit"
@@ -151,24 +240,47 @@ default = true
 name = "codkit"
 launcher = "codkit"
 
-
 [[installer_options]]
-id = "macos-arm64"
-name = "Codkit 1.0.0"
+id = "darwin-arm64"
+name = "Codkit 1.2.0 (macOS Apple Silicon arm64)"
 platform = "macos"
 platform_name = "macOS"
 arch = "aarch64"
-arch_name = "Apple silicon"
+arch_name = "Apple Silicon (ARM 64-bit)"
+result = "owned"
+
+[[installer_options.configuration.parameters]]
+id = "source"
+name = "Download source"
+description = "Choose whether to download the verified Codkit offline bundle from GitVerse or GitHub"
+type = "choice"
+default = "gitverse"
+choices = [
+  { value = "gitverse", name = "GitVerse (gitverse.ru)" },
+  { value = "github", name = "GitHub (github.com)" },
+]
 
 [[installer_options.steps]]
-id = "codkit"
-title = "Download and unpack the Codkit 1.0.0 offline bundle"
+id = "fetch-gitverse"
+title = "Download and unpack Codkit 1.2.0 from GitVerse"
 kind = "archive"
 format = "tar_gz"
-source = "https://github.com/vibevm/codkit/releases/download/v1.0.0/codkit-1.0.0-darwin-arm64.tar.gz"
-sha256 = "083aab0f952139b3c60fe5db236a211dcb8bb57d16a83b967ef1073d1880419e"
-size = 14465892
-payload_root = "codkit-1.0.0-darwin-arm64"
+source = "https://gitverse.ru/vibevm/codkit/releases/download/v1.2.0/codkit-1.2.0-darwin-arm64.tar.gz"
+sha256 = "33ef0a1b834214d398f2c7587e92e5bfc473ec8f8f52a75d3ac87b31c0a4550e"
+size = 14933292
+payload_root = "codkit-1.2.0-darwin-arm64"
+when = [{ param_equals = { id = "source", value = "gitverse" } }]
+
+[[installer_options.steps]]
+id = "fetch-github"
+title = "Download and unpack Codkit 1.2.0 from GitHub"
+kind = "archive"
+format = "tar_gz"
+source = "https://github.com/vibevm/codkit/releases/download/v1.2.0/codkit-1.2.0-darwin-arm64.tar.gz"
+sha256 = "33ef0a1b834214d398f2c7587e92e5bfc473ec8f8f52a75d3ac87b31c0a4550e"
+size = 14933292
+payload_root = "codkit-1.2.0-darwin-arm64"
+when = [{ param_equals = { id = "source", value = "github" } }]
 
 [[installer_options.launchers]]
 id = "codkit"
@@ -183,24 +295,47 @@ default = true
 name = "codkit"
 launcher = "codkit"
 
-
 [[installer_options]]
-id = "windows-x64"
-name = "Codkit 1.0.0"
+id = "win32-x64"
+name = "Codkit 1.2.0 (Windows x64)"
 platform = "windows"
 platform_name = "Windows"
 arch = "x86_64"
 arch_name = "Intel/AMD 64-bit"
+result = "owned"
+
+[[installer_options.configuration.parameters]]
+id = "source"
+name = "Download source"
+description = "Choose whether to download the verified Codkit offline bundle from GitVerse or GitHub"
+type = "choice"
+default = "gitverse"
+choices = [
+  { value = "gitverse", name = "GitVerse (gitverse.ru)" },
+  { value = "github", name = "GitHub (github.com)" },
+]
 
 [[installer_options.steps]]
-id = "codkit"
-title = "Download and unpack the Codkit 1.0.0 offline bundle"
+id = "fetch-gitverse"
+title = "Download and unpack Codkit 1.2.0 from GitVerse"
 kind = "archive"
 format = "zip"
-source = "https://github.com/vibevm/codkit/releases/download/v1.0.0/codkit-1.0.0-win32-x64.zip"
-sha256 = "317c483c48bca6accaef651e995d73fe9a90bd1d713843f31a15deb771b71438"
-size = 16644318
-payload_root = "codkit-1.0.0-win32-x64"
+source = "https://gitverse.ru/vibevm/codkit/releases/download/v1.2.0/codkit-1.2.0-win32-x64.zip"
+sha256 = "781a9233d3270e46074b0e19ecdf7194bcb94fac771fb7960d93625e4a815744"
+size = 17090710
+payload_root = "codkit-1.2.0-win32-x64"
+when = [{ param_equals = { id = "source", value = "gitverse" } }]
+
+[[installer_options.steps]]
+id = "fetch-github"
+title = "Download and unpack Codkit 1.2.0 from GitHub"
+kind = "archive"
+format = "zip"
+source = "https://github.com/vibevm/codkit/releases/download/v1.2.0/codkit-1.2.0-win32-x64.zip"
+sha256 = "781a9233d3270e46074b0e19ecdf7194bcb94fac771fb7960d93625e4a815744"
+size = 17090710
+payload_root = "codkit-1.2.0-win32-x64"
+when = [{ param_equals = { id = "source", value = "github" } }]
 
 [[installer_options.launchers]]
 id = "codkit"
@@ -215,24 +350,47 @@ default = true
 name = "codkit"
 launcher = "codkit"
 
-
 [[installer_options]]
-id = "windows-arm64"
-name = "Codkit 1.0.0"
+id = "win32-arm64"
+name = "Codkit 1.2.0 (Windows arm64)"
 platform = "windows"
 platform_name = "Windows"
 arch = "aarch64"
 arch_name = "ARM 64-bit"
+result = "owned"
+
+[[installer_options.configuration.parameters]]
+id = "source"
+name = "Download source"
+description = "Choose whether to download the verified Codkit offline bundle from GitVerse or GitHub"
+type = "choice"
+default = "gitverse"
+choices = [
+  { value = "gitverse", name = "GitVerse (gitverse.ru)" },
+  { value = "github", name = "GitHub (github.com)" },
+]
 
 [[installer_options.steps]]
-id = "codkit"
-title = "Download and unpack the Codkit 1.0.0 offline bundle"
+id = "fetch-gitverse"
+title = "Download and unpack Codkit 1.2.0 from GitVerse"
 kind = "archive"
 format = "zip"
-source = "https://github.com/vibevm/codkit/releases/download/v1.0.0/codkit-1.0.0-win32-arm64.zip"
-sha256 = "40366f7fe157fa89657bf3dc2e15d5ad715b831636bc689f66db1282868b8449"
-size = 15556143
-payload_root = "codkit-1.0.0-win32-arm64"
+source = "https://gitverse.ru/vibevm/codkit/releases/download/v1.2.0/codkit-1.2.0-win32-arm64.zip"
+sha256 = "adc3aa744bed76151bffe0d529a2ef96074c2cb4f27e51b545b8700d10ec2dfe"
+size = 16176408
+payload_root = "codkit-1.2.0-win32-arm64"
+when = [{ param_equals = { id = "source", value = "gitverse" } }]
+
+[[installer_options.steps]]
+id = "fetch-github"
+title = "Download and unpack Codkit 1.2.0 from GitHub"
+kind = "archive"
+format = "zip"
+source = "https://github.com/vibevm/codkit/releases/download/v1.2.0/codkit-1.2.0-win32-arm64.zip"
+sha256 = "adc3aa744bed76151bffe0d529a2ef96074c2cb4f27e51b545b8700d10ec2dfe"
+size = 16176408
+payload_root = "codkit-1.2.0-win32-arm64"
+when = [{ param_equals = { id = "source", value = "github" } }]
 
 [[installer_options.launchers]]
 id = "codkit"
